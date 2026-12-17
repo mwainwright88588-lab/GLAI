@@ -17,13 +17,6 @@
     header p { font-size: 14px; color: #cbd5e1; }
     main { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
     .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .progress-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .progress-title { font-size: 14px; font-weight: 600; }
-    .progress-sub { font-size: 12px; color: var(--muted); }
-    .progress-track-wrap { display: flex; align-items: center; gap: 10px; }
-    .progress-track { width: 120px; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-    #progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
-    #progress-text { font-size: 13px; font-weight: 700; min-width: 36px; }
     h2 { font-size: 17px; font-weight: 700; color: var(--navy); padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } header h1 { font-size: 28px; } }
@@ -59,10 +52,6 @@
     </div>
   </header>
   <main class="container">
-    <div class="card progress-card">
-      <div><div class="progress-title">Diagnostic Progress</div><div class="progress-sub">Your answers save automatically as you type.</div></div>
-      <div class="progress-track-wrap"><div class="progress-track"><div id="progress-bar"></div></div><span id="progress-text">0%</span></div>
-    </div>
     <section class="card">
       <h2>1. Current Tech Stack &amp; Close Velocity</h2>
       <div class="grid-2" style="margin-bottom: 14px;">
@@ -106,3 +95,24 @@
       <div class="btn-row">
         <button type="button" class="btn-primary" id="email-btn">Send via Email</button>
         <button type="button" class="btn-secondary" id="copy-btn">Copy Summary</button>
+        <button type="button" class="btn-secondary" id="dl-btn">Download .TXT</button>
+      </div>
+      <div class="footer-bottom">
+        <span>Data stays private in your browser until you send it.</span>
+        <button type="button" class="btn-clear" id="clear-btn">Clear Form</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const CONSULTANT_EMAIL = "mwainwright@mcplus.net";
+    const STORAGE_KEY = "cruiseri_cfo_v1";
+    const fields = document.querySelectorAll("[data-field]");
+    const boxes = document.querySelectorAll("#bottleneck-checkboxes input");
+
+    function save() {
+      const data = { checks: new Array() };
+      fields.forEach(function(f) { data[f.dataset.field] = f.value; });
+      boxes.forEach(function(b) { if (b.checked) data.checks.push(b.value); });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const s = document.getElementById("save-status");
+      s.textContent = "Saved just now";
