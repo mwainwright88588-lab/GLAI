@@ -3,58 +3,275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cruise RI | Financial & Workflow Discovery</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>Cruise RI | Financial &amp; Workflow Discovery</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    header {
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 32px 20px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+    }
+    #save-status {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    header p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .progress-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .progress-title { font-size: 14px; font-weight: 600; }
+    .progress-sub { font-size: 12px; color: var(--muted); }
+    .progress-track-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-track {
+      width: 120px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    #progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 36px;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      header h1 { font-size: 28px; }
+    }
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-group:last-child { margin-bottom: 0; }
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .helper-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .check-item:hover { background: #f1f5f9; }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .check-item span {
+      font-size: 13px;
+      color: #334155;
+    }
+    .footer-card {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+    }
+    .footer-card h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .footer-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-secondary {
+      background: var(--navy-light);
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+    .btn-secondary:hover { background: #334155; }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .btn-clear {
+      background: transparent;
+      color: #fb7185;
+      padding: 0;
+      font-size: 12px;
+      text-decoration: underline;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
 
-  <!-- Header -->
-  <header class="bg-slate-900 text-white py-8 px-6 shadow-md">
-    <div class="max-w-3xl mx-auto">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Executive Pre-Session Diagnostic</span>
-        <span id="save-status" class="text-xs text-slate-400">Auto-saves locally in your browser</span>
+  <header>
+    <div class="container">
+      <div class="header-meta">
+        <span class="badge">Executive Pre-Session Diagnostic</span>
+        <span id="save-status">Auto-saves locally in your browser</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold mt-2">Cruise RI: GL & Workflow Discovery</h1>
-      <p class="text-slate-300 mt-2 text-sm sm:text-base">
-        Take 5–10 minutes at your own pace to flag where manual spreadsheets, DockMaster handoffs, or seasonal workflows take the most time. Rough estimates are completely fine.
-      </p>
+      <h1>Cruise RI: GL &amp; Workflow Discovery</h1>
+      <p>Take 5–10 minutes at your own pace to flag where manual spreadsheets, DockMaster handoffs, or seasonal workflows take the most time. Rough estimates are completely fine.</p>
     </div>
   </header>
 
-  <!-- Main Form Container -->
-  <main class="max-w-3xl mx-auto px-6 py-8 space-y-8">
+  <main class="container">
 
-    <!-- Progress Bar -->
-    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+    <div class="card progress-card">
       <div>
-        <p class="text-sm font-medium text-slate-700">Diagnostic Progress</p>
-        <p class="text-xs text-slate-500">Your answers save automatically as you type.</p>
+        <div class="progress-title">Diagnostic Progress</div>
+        <div class="progress-sub">Your answers save automatically as you type.</div>
       </div>
-      <div class="flex items-center gap-3">
-        <div class="w-32 bg-slate-200 rounded-full h-2.5">
-          <div id="progress-bar" class="bg-sky-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      <div class="progress-track-wrap">
+        <div class="progress-track">
+          <div id="progress-bar"></div>
         </div>
-        <span id="progress-text" class="text-sm font-semibold text-slate-700">0%</span>
+        <span id="progress-text">0%</span>
       </div>
     </div>
 
-    <!-- Section 1: Quick Context -->
-    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-      <h2 class="text-lg font-bold text-slate-900 border-b pb-2">1. Current Tech Stack & Close Velocity</h2>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <section class="card">
+      <h2>1. Current Tech Stack &amp; Close Velocity</h2>
+      <div class="grid-2" style="margin-bottom: 14px;">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Primary Accounting / GL Software</label>
-          <input type="text" data-field="gl_software" placeholder="e.g., QuickBooks, Sage, NetSuite, DockMaster GL"
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+          <label class="field-label">Primary Accounting / GL Software</label>
+          <input type="text" data-field="gl_software" placeholder="e.g., QuickBooks, Sage, NetSuite, DockMaster GL" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Typical Month-End Close Time</label>
-          <select data-field="close_days" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+          <label class="field-label">Typical Month-End Close Time</label>
+          <select data-field="close_days">
             <option value="">Select timeframe...</option>
             <option value="Under 5 business days">Under 5 business days</option>
             <option value="5–10 business days">5–10 business days</option>
@@ -63,94 +280,51 @@
           </select>
         </div>
       </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Other Systems Feeding the GL (POS, Ticketing, Payroll)</label>
-        <input type="text" data-field="other_systems" placeholder="e.g., DockMaster Ship Store, FareHarbor/Anchor, Square/Toast, ADP"
-          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
+      <div class="field-group">
+        <label class="field-label">Other Systems Feeding the GL (POS, Ticketing, Payroll)</label>
+        <input type="text" data-field="other_systems" placeholder="e.g., DockMaster Ship Store, FareHarbor/Anchor, Square/Toast, ADP" />
       </div>
     </section>
 
-    <!-- Section 2: Bottleneck Checklist -->
-    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-      <h2 class="text-lg font-bold text-slate-900 border-b pb-2">2. Where Does Manual Work Pile Up?</h2>
-      <p class="text-sm text-slate-600">Select all areas that currently require manual CSV exports, re-keying, or spreadsheet tracking:</p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="bottleneck-checkboxes">
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="Web Bookings vs. Bank Clearing" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>Clearing Accounts:</strong> Matching cruiseri.com ticket payouts to bank deposits</span>
+    <section class="card">
+      <h2>2. Where Does Manual Work Pile Up?</h2>
+      <p class="helper-text">Select all areas that currently require manual CSV exports, re-keying, or spreadsheet tracking:</p>
+      <div class="grid-2" id="bottleneck-checkboxes">
+        <label class="check-item">
+          <input type="checkbox" value="Web Bookings vs. Bank Clearing" />
+          <span><strong>Clearing Accounts:</strong> Matching cruiseri.com ticket payouts to bank deposits</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="DockMaster Retail & COGS Sync" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>DockMaster Sync:</strong> Posting Conanicut Gift Shop sales & COGS to the GL</span>
+        <label class="check-item">
+          <input type="checkbox" value="DockMaster Retail & COGS Sync" />
+          <span><strong>DockMaster Sync:</strong> Posting Conanicut Gift Shop sales &amp; COGS to the GL</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="E-Gift Cards & Bulk Ferry Tickets" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>Deferred Revenue:</strong> Tracking E-Gift Cards & bulk tickets across web & dock</span>
+        <label class="check-item">
+          <input type="checkbox" value="E-Gift Cards & Bulk Ferry Tickets" />
+          <span><strong>Deferred Revenue:</strong> Tracking E-Gift Cards &amp; bulk tickets across web &amp; dock</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="Onboard Bar & Concessions" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>Onboard Bar / Inventory:</strong> Separating vessel bar stock & sales by boat</span>
+        <label class="check-item">
+          <input type="checkbox" value="Onboard Bar & Concessions" />
+          <span><strong>Onboard Bar / Inventory:</strong> Separating vessel bar stock &amp; sales by boat</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="Weather Cancellations & Refunds" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>Weather Disruptions:</strong> Processing refunds, rebookings, or vouchers</span>
+        <label class="check-item">
+          <input type="checkbox" value="Weather Cancellations & Refunds" />
+          <span><strong>Weather Disruptions:</strong> Processing refunds, rebookings, or vouchers</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="Private Charter Quoting & Deposits" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>Private Charters:</strong> Custom quoting, catering minimums & milestone billing</span>
+        <label class="check-item">
+          <input type="checkbox" value="Private Charter Quoting & Deposits" />
+          <span><strong>Private Charters:</strong> Custom quoting, catering minimums &amp; milestone billing</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="Vendor Fuel & Maintenance Approvals" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>AP & Approvals:</strong> Routing marine fuel, parts & catering bills</span>
+        <label class="check-item">
+          <input type="checkbox" value="Vendor Fuel & Maintenance Approvals" />
+          <span><strong>AP &amp; Approvals:</strong> Routing marine fuel, parts &amp; catering bills</span>
         </label>
-        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
-          <input type="checkbox" value="Seasonal Crew Onboarding & Payroll" class="mt-1 rounded text-sky-600 focus:ring-sky-500" />
-          <span class="text-sm"><strong>Seasonal HR:</strong> Tracking USCG licenses, TIPS certs & boat payroll splits</span>
+        <label class="check-item">
+          <input type="checkbox" value="Seasonal Crew Onboarding & Payroll" />
+          <span><strong>Seasonal HR:</strong> Tracking USCG licenses, TIPS certs &amp; boat payroll splits</span>
         </label>
       </div>
     </section>
 
-    <!-- Section 3: Deep-Dive Prompts -->
-    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-5">
-      <h2 class="text-lg font-bold text-slate-900 border-b pb-2">3. Financial Visibility & Priorities</h2>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Which 1–2 GL accounts or reconciliations usually hold up month-end close?
-        </label>
-        <textarea rows="2" data-field="close_bottlenecks" placeholder="e.g., Undeposited funds from online ticket processors, or reconciling gift card redemptions..."
-          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"></textarea>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          How easy is it today to see profitability by individual vessel (Coastal Queen, Coastal Princess, Katherine, The Jamestown)?
-        </label>
-        <textarea rows="2" data-field="vessel_profitability" placeholder="e.g., Easy for revenue, hard for fuel/maintenance/crew allocation..."
-          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"></textarea>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          If you could get one automated weekly financial snapshot without anyone building a spreadsheet, what would be on it?
-        </label>
-        <textarea rows="2" data-field="dream_dashboard" placeholder="e.g., Advance charter deposits vs. prior year, weekly bar margin per trip, cash & deferred ticket liability..."
-          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"></textarea>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">
-          Any other repetitive task or "wish list" item you want to flag before we meet?
-        </label>
-        <textarea rows="3" data-field="wishlist" placeholder="Optional thoughts, specific DockMaster headaches, or upcoming seasonal goals..."
-          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none"></textarea>
-      </div>
-    </section>
-
-    <!-- Action Footer -->
-    <section class="bg-slate-900 text-white p-6 rounded-xl shadow-md space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 class="text-lg font-bold">Ready to share your notes?</h3>
+    <section class="card">
+      <h2>3. Financial Visibility &amp; Priorities</h2>
+      <div class="field-group">
