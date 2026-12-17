@@ -328,3 +328,145 @@
     <section class="card">
       <h2>3. Financial Visibility &amp; Priorities</h2>
       <div class="field-group">
+      <h2>3. Financial Visibility &amp; Priorities</h2>
+      <div class="field-group">
+        <label class="field-label">Which 1–2 GL accounts or reconciliations usually hold up month-end close?</label>
+        <textarea rows="2" data-field="close_bottlenecks" placeholder="e.g., Undeposited funds from online ticket processors, or reconciling gift card redemptions..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">How easy is it today to see profitability by individual vessel (Coastal Queen, Coastal Princess, Katherine, The Jamestown)?</label>
+        <textarea rows="2" data-field="vessel_profitability" placeholder="e.g., Easy for revenue, hard for fuel/maintenance/crew allocation..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">If you could get one automated weekly financial snapshot without anyone building a spreadsheet, what would be on it?</label>
+        <textarea rows="2" data-field="dream_dashboard" placeholder="e.g., Advance charter deposits vs. prior year, weekly bar margin per trip, cash &amp; deferred ticket liability..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Any other repetitive task or "wish list" item you want to flag before we meet?</label>
+        <textarea rows="3" data-field="wishlist" placeholder="Optional thoughts, specific DockMaster headaches, or upcoming seasonal goals..."></textarea>
+      </div>
+    </section>
+
+    <section class="card footer-card">
+      <h3>Ready to share your notes?</h3>
+      <p>Send directly via email or copy/download a summary file.</p>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="emailSummary()">Send via Email</button>
+        <button type="button" class="btn-secondary" id="copy-btn" onclick="copySummary()">Copy Summary</button>
+        <button type="button" class="btn-secondary" onclick="downloadSummary()">Download .TXT</button>
+      </div>
+      <div class="footer-bottom">
+        <span>Data stays private in your browser until you send it.</span>
+        <button type="button" class="btn-clear" onclick="clearForm()">Clear Form</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CONSULTANT_EMAIL = "YOUR_EMAIL@EXAMPLE.COM";
+    const STORAGE_KEY = "cruiseri_cfo_discovery_v1";
+    const fields = document.querySelectorAll("[data-field]");
+    const checkboxes = document.querySelectorAll("#bottleneck-checkboxes input[type='checkbox']");
+
+    function loadData() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      fields.forEach(function(el) {
+        if (saved[el.dataset.field]) el.value = saved[el.dataset.field];
+      });
+      if (saved.bottlenecks) {
+        checkboxes.forEach(function(cb) {
+          cb.checked = saved.bottlenecks.indexOf(cb.value) !== -1;
+        });
+      }
+      updateProgress();
+    }
+
+    function saveData() {
+      const data = { bottlenecks: [] };
+      fields.forEach(function(el) { data[el.dataset.field] = el.value; });
+      checkboxes.forEach(function(cb) { if (cb.checked) data.bottlenecks.push(cb.value); });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const status = document.getElementById("save-status");
+      status.textContent = "Saved just now";
+      setTimeout(function() { status.textContent = "Auto-saves locally in your browser"; }, 2000);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      const total = fields.length + 1;
+      fields.forEach(function(el) { if (el.value.trim().length > 0) completed++; });
+      if (Array.from(checkboxes).some(function(cb) { return cb.checked; })) completed++;
+      const pct = Math.round((completed / total) * 100);
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("progress-text").textContent = pct + "%";
+    }
+
+    function buildSummaryText() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const list = (saved.bottlenecks && saved.bottlenecks.length)
+        ? saved.bottlenecks.map(function(b) { return "- " + b; }).join("\n")
+        : "- None selected";
+      return [
+        "CRUISE RI: CFO PRE-MEETING GL & WORKFLOW DIAGNOSTIC",
+        "====================================================",
+        "Primary GL Software: " + (saved.gl_software || "Not specified"),
+        "Month-End Close Time: " + (saved.close_days || "Not specified"),
+        "Other Systems: " + (saved.other_systems || "Not specified"),
+        "",
+        "SELECTED MANUAL BOTTLENECKS:",
+        list,
+        "",
+        "MONTH-END CLOSE BOTTLENECK ACCOUNTS:",
+        saved.close_bottlenecks || "Not specified",
+        "",
+        "VESSEL-LEVEL PROFITABILITY VISIBILITY:",
+        saved.vessel_profitability || "Not specified",
+        "",
+        "DESIRED WEEKLY FINANCIAL SNAPSHOT:",
+        saved.dream_dashboard || "Not specified",
+        "",
+        "ADDITIONAL NOTES / WISH LIST:",
+        saved.wishlist || "None"
+      ].join("\n");
+    }
+
+    function emailSummary() {
+      const subject = encodeURIComponent("Cruise RI - Pre-Meeting GL & Workflow Notes");
+      const body = encodeURIComponent(buildSummaryText());
+      window.location.href = "mailto:" + CONSULTANT_EMAIL + "?subject=" + subject + "&body=" + body;
+    }
+
+    function copySummary() {
+      navigator.clipboard.writeText(buildSummaryText()).then(function() {
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(function() { btn.textContent = "Copy Summary"; }, 2000);
+      });
+    }
+
+    function downloadSummary() {
+      const blob = new Blob([buildSummaryText()], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CruiseRI-GL-Discovery-Notes.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearForm() {
+      if (confirm("Clear all entered answers?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        fields.forEach(function(el) { el.value = ""; });
+        checkboxes.forEach(function(cb) { cb.checked = false; });
+        updateProgress();
+      }
+    }
+
+    fields.forEach(function(el) { el.addEventListener("input", saveData); });
+    checkboxes.forEach(function(cb) { cb.addEventListener("change", saveData); });
+    loadData();
+  </script>
+</body>
+</html>
