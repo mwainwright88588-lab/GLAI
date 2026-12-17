@@ -3,116 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cruise RI | Financial &amp; Workflow Discovery</title>
+  <title>Cruise RI | GL &amp; Workflow Discovery</title>
   <style>
-    :root { --navy: #0f172a; --navy-light: #1e293b; --accent: #0284c7; --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --text: #1e293b; --muted: #64748b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 48px; }
-    header { background: var(--navy); color: #fff; padding: 32px 20px; }
-    .container { max-width: 760px; margin: 0 auto; }
-    .header-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8; }
-    #save-status { font-size: 12px; color: #94a3b8; }
-    header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.5; padding-bottom: 40px; }
+    header { background: #0f172a; color: #fff; padding: 28px 20px; }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8; }
+    h1 { font-size: 24px; margin: 6px 0; }
     header p { font-size: 14px; color: #cbd5e1; }
-    main { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
-    .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    h2 { font-size: 17px; font-weight: 700; color: var(--navy); padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } header h1 { font-size: 28px; } }
-    .field-group { margin-bottom: 16px; }
-    .field-group:last-child { margin-bottom: 0; }
-    label.field-label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
-    input[type="text"], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; color: var(--text); background: #fff; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
-    .helper-text { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; background: #f8fafc; }
-    .check-item input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
-    .check-item span { font-size: 13px; color: #334155; }
-    .footer-card { background: var(--navy); color: #fff; border: none; }
-    .footer-card h3 { font-size: 17px; margin-bottom: 4px; }
-    .footer-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; font-family: inherit; }
-    .btn-primary { background: #38bdf8; color: #0f172a; }
-    .btn-secondary { background: var(--navy-light); color: #fff; border: 1px solid #475569; }
-    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; }
-    .btn-clear { background: transparent; color: #fb7185; padding: 0; font-size: 12px; text-decoration: underline; }
+    main { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+    h2 { font-size: 16px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .fg { margin-bottom: 14px; }
+    .fg:last-child { margin-bottom: 0; }
+    label.lbl { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input[type="text"], select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    .chk { display: flex; gap: 10px; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: 13px; cursor: pointer; }
+    .chk input { margin-top: 3px; width: 16px; height: 16px; accent-color: #0284c7; }
+    .foot { background: #0f172a; color: #fff; border: none; }
+    .foot p { font-size: 13px; color: #cbd5e1; margin: 4px 0 14px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    button { border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .b1 { background: #38bdf8; color: #0f172a; }
+    .b2 { background: #1e293b; color: #fff; border: 1px solid #475569; }
+    .b3 { background: transparent; color: #fb7185; text-decoration: underline; padding: 10px 4px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="header-meta">
-        <span class="badge">Executive Pre-Session Diagnostic</span>
-        <span id="save-status">Auto-saves locally in your browser</span>
-      </div>
-      <h1>Cruise RI: GL &amp; Workflow Discovery</h1>
-      <p>Take 5–10 minutes at your own pace to flag where manual spreadsheets, DockMaster handoffs, or seasonal workflows take the most time. Rough estimates are completely fine.</p>
-    </div>
-  </header>
-  <main class="container">
+  <header><div class="wrap"><span class="tag">Pre-Session Diagnostic</span><h1>Cruise RI: GL &amp; Workflow Discovery</h1><p>Take 5–10 minutes to flag where manual spreadsheets, DockMaster handoffs, or seasonal workflows take the most time.</p></div></header>
+  <main class="wrap">
     <section class="card">
-      <h2>1. Current Tech Stack &amp; Close Velocity</h2>
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div><label class="field-label">Primary Accounting / GL Software</label><input type="text" data-field="gl_software" placeholder="e.g., QuickBooks, Sage, NetSuite, DockMaster GL" /></div>
-        <div><label class="field-label">Typical Month-End Close Time</label>
-          <select data-field="close_days">
-            <option value="">Select timeframe...</option>
-            <option value="Under 5 business days">Under 5 business days</option>
-            <option value="5–10 business days">5–10 business days</option>
-            <option value="11–15 business days">11–15 business days</option>
-            <option value="15+ business days">15+ business days</option>
-          </select>
-        </div>
+      <h2>1. Tech Stack &amp; Month-End Close</h2>
+      <div class="grid fg">
+        <div><label class="lbl">Primary Accounting / GL Software</label><input type="text" id="f1" placeholder="e.g., QuickBooks, Sage, DockMaster GL" /></div>
+        <div><label class="lbl">Typical Month-End Close Time</label><select id="f2"><option value="">Select...</option><option>Under 5 days</option><option>5–10 days</option><option>11–15 days</option><option>15+ days</option></select></div>
       </div>
-      <div class="field-group"><label class="field-label">Other Systems Feeding the GL (POS, Ticketing, Payroll)</label><input type="text" data-field="other_systems" placeholder="e.g., DockMaster Ship Store, FareHarbor/Anchor, Square/Toast, ADP" /></div>
+      <div class="fg"><label class="lbl">Other Systems Feeding the GL (POS, Ticketing, Payroll)</label><input type="text" id="f3" placeholder="e.g., DockMaster Ship Store, FareHarbor, Toast, ADP" /></div>
     </section>
     <section class="card">
       <h2>2. Where Does Manual Work Pile Up?</h2>
-      <p class="helper-text">Select all areas that currently require manual CSV exports, re-keying, or spreadsheet tracking:</p>
-      <div class="grid-2" id="bottleneck-checkboxes">
-        <label class="check-item"><input type="checkbox" value="Web Bookings vs. Bank Clearing" /><span><strong>Clearing Accounts:</strong> Matching cruiseri.com ticket payouts to bank deposits</span></label>
-        <label class="check-item"><input type="checkbox" value="DockMaster Retail & COGS Sync" /><span><strong>DockMaster Sync:</strong> Posting Conanicut Gift Shop sales &amp; COGS to the GL</span></label>
-        <label class="check-item"><input type="checkbox" value="E-Gift Cards & Bulk Ferry Tickets" /><span><strong>Deferred Revenue:</strong> Tracking E-Gift Cards &amp; bulk tickets across web &amp; dock</span></label>
-        <label class="check-item"><input type="checkbox" value="Onboard Bar & Concessions" /><span><strong>Onboard Bar / Inventory:</strong> Separating vessel bar stock &amp; sales by boat</span></label>
-        <label class="check-item"><input type="checkbox" value="Weather Cancellations & Refunds" /><span><strong>Weather Disruptions:</strong> Processing refunds, rebookings, or vouchers</span></label>
-        <label class="check-item"><input type="checkbox" value="Private Charter Quoting & Deposits" /><span><strong>Private Charters:</strong> Custom quoting, catering minimums &amp; milestone billing</span></label>
-        <label class="check-item"><input type="checkbox" value="Vendor Fuel & Maintenance Approvals" /><span><strong>AP &amp; Approvals:</strong> Routing marine fuel, parts &amp; catering bills</span></label>
-        <label class="check-item"><input type="checkbox" value="Seasonal Crew Onboarding & Payroll" /><span><strong>Seasonal HR:</strong> Tracking USCG licenses, TIPS certs &amp; boat payroll splits</span></label>
+      <div class="grid" id="boxes">
+        <label class="chk"><input type="checkbox" value="Clearing Accounts (Web vs Bank)" /><span><strong>Clearing Accounts:</strong> Matching cruiseri.com payouts to bank deposits</span></label>
+        <label class="chk"><input type="checkbox" value="DockMaster Retail & COGS Sync" /><span><strong>DockMaster Sync:</strong> Posting Gift Shop sales &amp; COGS to the GL</span></label>
+        <label class="chk"><input type="checkbox" value="E-Gift Cards & Bulk Tickets" /><span><strong>Deferred Revenue:</strong> Tracking E-Gift Cards &amp; bulk ferry tickets</span></label>
+        <label class="chk"><input type="checkbox" value="Onboard Bar & Concessions" /><span><strong>Onboard Bar:</strong> Separating vessel bar stock &amp; sales by boat</span></label>
+        <label class="chk"><input type="checkbox" value="Weather Cancellations & Refunds" /><span><strong>Weather Disruptions:</strong> Processing refunds, rebookings, or vouchers</span></label>
+        <label class="chk"><input type="checkbox" value="Private Charter Quoting & Deposits" /><span><strong>Private Charters:</strong> Custom quoting, catering minimums &amp; deposits</span></label>
+        <label class="chk"><input type="checkbox" value="Vendor Fuel & Maintenance Approvals" /><span><strong>AP &amp; Approvals:</strong> Routing marine fuel, parts &amp; catering bills</span></label>
+        <label class="chk"><input type="checkbox" value="Seasonal Crew Onboarding & Payroll" /><span><strong>Seasonal HR:</strong> USCG licenses, TIPS certs &amp; boat payroll splits</span></label>
       </div>
     </section>
     <section class="card">
       <h2>3. Financial Visibility &amp; Priorities</h2>
-      <div class="field-group"><label class="field-label">Which 1–2 GL accounts or reconciliations usually hold up month-end close?</label><textarea rows="2" data-field="close_bottlenecks" placeholder="e.g., Undeposited funds from online ticket processors, or reconciling gift card redemptions..."></textarea></div>
-      <div class="field-group"><label class="field-label">How easy is it today to see profitability by individual vessel (Coastal Queen, Coastal Princess, Katherine, The Jamestown)?</label><textarea rows="2" data-field="vessel_profitability" placeholder="e.g., Easy for revenue, hard for fuel/maintenance/crew allocation..."></textarea></div>
-      <div class="field-group"><label class="field-label">If you could get one automated weekly financial snapshot without anyone building a spreadsheet, what would be on it?</label><textarea rows="2" data-field="dream_dashboard" placeholder="e.g., Advance charter deposits vs. prior year, weekly bar margin per trip, cash &amp; deferred ticket liability..."></textarea></div>
-      <div class="field-group"><label class="field-label">Any other repetitive task or "wish list" item you want to flag before we meet?</label><textarea rows="3" data-field="wishlist" placeholder="Optional thoughts, specific DockMaster headaches, or upcoming seasonal goals..."></textarea></div>
+      <div class="fg"><label class="lbl">Which 1–2 GL accounts usually hold up month-end close?</label><textarea rows="2" id="f4" placeholder="e.g., Undeposited funds, gift card redemptions..."></textarea></div>
+      <div class="fg"><label class="lbl">How easy is it to see profitability by vessel (Coastal Queen, Coastal Princess, Katherine, The Jamestown)?</label><textarea rows="2" id="f5" placeholder="e.g., Easy for revenue, harder for fuel/maintenance splits..."></textarea></div>
+      <div class="fg"><label class="lbl">What automated weekly financial snapshot would help you most?</label><textarea rows="2" id="f6" placeholder="e.g., Advance charter deposits, bar margin per trip, deferred ticket liability..."></textarea></div>
+      <div class="fg"><label class="lbl">Any other repetitive task or wish-list item to flag?</label><textarea rows="2" id="f7" placeholder="Optional notes or DockMaster pain points..."></textarea></div>
     </section>
-    <section class="card footer-card">
+    <section class="card foot">
       <h3>Ready to share your notes?</h3>
       <p>Send directly via email or copy/download a summary file.</p>
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="email-btn">Send via Email</button>
-        <button type="button" class="btn-secondary" id="copy-btn">Copy Summary</button>
-        <button type="button" class="btn-secondary" id="dl-btn">Download .TXT</button>
-      </div>
-      <div class="footer-bottom">
-        <span>Data stays private in your browser until you send it.</span>
-        <button type="button" class="btn-clear" id="clear-btn">Clear Form</button>
+      <div class="btns">
+        <button type="button" class="b1" onclick="sendMail()">Send via Email</button>
+        <button type="button" class="b2" id="cp" onclick="copyTxt()">Copy Summary</button>
+        <button type="button" class="b2" onclick="dlTxt()">Download .TXT</button>
+        <button type="button" class="b3" onclick="wipe()">Clear Form</button>
       </div>
     </section>
   </main>
   <script>
-    const CONSULTANT_EMAIL = "mwainwright@mcplus.net";
-    const STORAGE_KEY = "cruiseri_cfo_v1";
-    const fields = document.querySelectorAll("[data-field]");
-    const boxes = document.querySelectorAll("#bottleneck-checkboxes input");
-
-    function save() {
-      const data = { checks: new Array() };
-      fields.forEach(function(f) { data[f.dataset.field] = f.value; });
-      boxes.forEach(function(b) { if (b.checked) data.checks.push(b.value); });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      const s = document.getElementById("save-status");
-      s.textContent = "Saved just now";
+    function getTxt() {
+      var v = function(id) { return document.getElementById(id).value || "N/A"; };
+      var c = [];
+      document.querySelectorAll("#boxes input:checked").forEach(function(el) { c.push("- " + el.value); });
+      return "CRUISE RI GL DISCOVERY\nGL Software: " + v("f1") + "\nClose Time: " + v("f2") + "\nOther Systems: " + v("f3") + "\n\nBOTTLENECKS:\n" + (c.length ? c.join("\n") : "- None") + "\n\nCLOSE ACCOUNTS:\n" + v("f4") + "\n\nVESSEL MARGINS:\n" + v("f5") + "\n\nWEEKLY SNAPSHOT:\n" + v("f6") + "\n\nWISHLIST:\n" + v("f7");
+    }
+    function sendMail() { window.location.href = "mailto:mwainwright@mcplus.net?subject=Cruise%20RI%20Discovery&body=" + encodeURIComponent(getTxt()); }
+    function copyTxt() { navigator.clipboard.writeText(getTxt()); document.getElementById("cp").textContent = "Copied!"; }
+    function dlTxt() { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([getTxt()], {type:"text/plain"})); a.download = "CruiseRI-Notes.txt"; a.click(); }
+    function wipe() { if (confirm("Clear form?")) { document.querySelectorAll("input[type=text],select,textarea").forEach(function(e){e.value="";}); document.querySelectorAll("input[type=checkbox]").forEach(function(e){e.checked=false;}); } }
+  </script>
+</body>
+</html>
